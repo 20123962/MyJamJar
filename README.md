@@ -19,5 +19,5 @@
 
 Then visit:
 
--   http://localhost:3000/
+-   http://localhost:3000/users
 -   http://localhost:3000/projects
