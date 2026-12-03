@@ -8,6 +8,11 @@ const navigation_links = [
   { href: "/projects", label: "Projects" },
   { href: "/nasa-api", label: "NASA API" },
   { href: "/about", label: "About" },
+  { href: "/checklist-items", label: "Checklist" },
+  { href: "/comments", label: "Comments" },
+  { href: "/milestones", label: "Milestones" },
+  { href: "/tags", label: "Tags" },
+  { href: "/tasks", label: "Tasks" },
 ];
 
 export const metadata = {
