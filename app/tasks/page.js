@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import api from "@/lib/api";
 
 export default function TasksPage() {
@@ -14,6 +15,7 @@ export default function TasksPage() {
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState("");
+  const router = useRouter();
 
   const emptyForm = {
     name: "",
@@ -34,14 +36,12 @@ export default function TasksPage() {
   };
 
   useEffect(() => {
-    const isLoggedIn = sessionStorage.getItem("loggedIn") === "true";
-
-    setLoggedIn(isLoggedIn);
-
-    if (!isLoggedIn) {
-      setLoading(false);
+    if (!sessionStorage.getItem("token")) {
+      router.push("/login");
       return;
     }
+
+    setLoggedIn(true);
 
     Promise.all([
       fetchTasks(),
@@ -57,7 +57,7 @@ export default function TasksPage() {
         setError(err.message);
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [router]);
 
   const handleChange = (e) => {
     setForm({
@@ -151,15 +151,6 @@ export default function TasksPage() {
 
   if (loggedIn === null || loading) {
     return <p>Loading tasks...</p>;
-  }
-
-  if (!loggedIn) {
-    return (
-      <section className="section-stack py-6">
-        <h1 className="text-2xl font-semibold">Login required</h1>
-        <p>Please log in to view your tasks.</p>
-      </section>
-    );
   }
 
   return (
