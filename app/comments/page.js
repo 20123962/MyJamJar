@@ -115,6 +115,31 @@ export default function CommentsPage() {
     }
     };
 
+    const handleDelete = async (id) => {
+      if (!window.confirm("Are you sure you want to delete this comment?")) {
+        return;
+      }
+
+      setError("");
+      setSuccess("");
+
+      try {
+        await api.delete(`/comments/${id}`);
+
+        setSuccess("Comment deleted successfully.");
+
+        if (editingId === id) {
+          handleCancel();
+        }
+
+        await fetchData();
+      } catch (err) {
+        setError(
+          err.response?.data?.message || "Failed to delete comment."
+        );
+      }
+    };
+
   const handleCancel = () => {
     setEditingId(null);
     setForm({
@@ -251,13 +276,23 @@ export default function CommentsPage() {
               Created: {comment.created?.human || "Unknown"}
             </p>
 
-            <button
-              type="button"
-              onClick={() => handleEdit(comment)}
-              className="mt-3 rounded bg-gray-200 px-3 py-1 hover:bg-gray-300"
-            >
-              Edit
-            </button>
+              <div className="mt-3 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleEdit(comment)}
+                  className="rounded bg-gray-200 px-3 py-1 hover:bg-gray-300"
+                >
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleDelete(comment.id)}
+                  className="rounded bg-red-600 px-3 py-1 text-white hover:bg-red-700"
+                >
+                  Delete
+                </button>
+              </div>
           </div>
         ))}
       </div>
