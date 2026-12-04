@@ -102,6 +102,29 @@ export default function ChecklistItemsPage() {
     }
   };
 
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this checklist item?")) {
+      return;
+    }
+
+    setError("");
+    setSuccess("");
+
+    try {
+      await api.delete(`/checklist-items/${id}`);
+
+      setSuccess("Checklist item deleted successfully.");
+
+      if (editingId === id) {
+        handleCancel();
+      }
+
+      await fetchData();
+    } catch {
+      setError("Failed to delete checklist item.");
+    }
+  };
+
   const handleCancel = () => {
     setEditingId(null);
     setForm({
@@ -216,13 +239,23 @@ export default function ChecklistItemsPage() {
               Task ID: {item.task_id}
             </p>
 
-            <button
-              type="button"
-              onClick={() => handleEdit(item)}
-              className="mt-3 rounded bg-gray-200 px-3 py-1 hover:bg-gray-300"
-            >
-              Edit
-            </button>
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                onClick={() => handleEdit(item)}
+                className="rounded bg-gray-200 px-3 py-1 hover:bg-gray-300"
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleDelete(item.id)}
+                className="rounded bg-red-600 px-3 py-1 text-white hover:bg-red-700"
+              >
+                Delete
+              </button>
+            </div>
           </div>
         ))}
       </div>
