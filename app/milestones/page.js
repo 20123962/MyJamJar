@@ -127,6 +127,29 @@ export default function MilestonesPage() {
     }
   };
 
+const handleDelete = async (id) => {
+  if (!window.confirm("Are you sure you want to delete this milestone?")) {
+    return;
+  }
+
+  setError("");
+  setSuccess("");
+
+  try {
+    await api.delete(`/milestones/${id}`);
+
+    setSuccess("Milestone deleted successfully.");
+
+    if (editingId === id) {
+      handleCancel();
+    }
+
+    await fetchData();
+  } catch {
+    setError("Failed to delete milestone.");
+  }
+};
+
   const handleCancel = () => {
     setEditingId(null);
     setForm({
@@ -280,13 +303,23 @@ export default function MilestonesPage() {
               Project: {milestone.project?.name || milestone.project_id || "Not assigned"}
             </p>
 
-            <button
-              type="button"
-              onClick={() => handleEdit(milestone)}
-              className="mt-3 rounded bg-gray-200 px-3 py-1 hover:bg-gray-300"
-            >
-              Edit
-            </button>
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                onClick={() => handleEdit(milestone)}
+                className="rounded bg-gray-200 px-3 py-1 hover:bg-gray-300"
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleDelete(milestone.id)}
+                className="rounded bg-red-600 px-3 py-1 text-white hover:bg-red-700"
+              >
+                Delete
+              </button>
+            </div>
           </div>
         ))}
       </div>
